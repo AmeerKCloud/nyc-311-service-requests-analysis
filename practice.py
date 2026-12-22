@@ -15,12 +15,18 @@ print(type(series))             #⬅️ Prints that this type is a pandas Series
 # print(data_dict)
 
 x_coor_list = data_frame["x_coordinate_state_plane"]                #⬅️ .to_list() Converts that column into a python list.
-print("\n"*10)
-print("Buffering...")
-average_x_coor = sum(x_coor_list) / len(x_coor_list)
-print(f"This is average 1: {average_x_coor}")
+# print("\n"*10)
+# print("Buffering...")
+# average_x_coor = sum(x_coor_list) / len(x_coor_list)
+# print(f"This is average 1: {average_x_coor}")
 
-average = x_coor_list.mean()
-print(f"This is average 2: {average}")
+# average = x_coor_list.mean()
+# print(f"This is average 2: {average}")
 
-print(x_coor_list.max())                         #⬅️ .max() returns the maximum numerical value from a Series/list of integers/ numerical values.
+# print(x_coor_list.max())                         #⬅️ .max() returns the maximum numerical value from a Series/list of integers/ numerical values.
+
+# for item in x_coor_list:
+#     if pd.isna(item):                            #⬅️ .isna() method checks for missing (empty) values & returns True for each missing value, False for each one that has data. 
+#         print(item)
+
+print(x_coor_list[x_coor_list.isna()])      #⬅️ pandas shortcut (no loop needed). Shows only the rows where the value is missing, along with their row numbers.
