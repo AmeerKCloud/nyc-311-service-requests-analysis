@@ -3,10 +3,10 @@ import pandas as pd
 # IMPORTANT: 2 important concepts in pandas: DataFrame & Series.
 
 data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")      #⬅️ How you create a DataFrame object.
-print(type(data_frame))                                               #⬅️ Prints that this type is a pandas DataFrame object. DataFrame = entire CSV table.
+# print(type(data_frame))                                               #⬅️ Prints that this type is a pandas DataFrame object. DataFrame = entire CSV table.
 
-series = data_frame["agency"]   #⬅️ How you create a Series object: provide title of column as a str in square brackets, pandas will access entire data in that column excpt title.
-print(type(series))             #⬅️ Prints that this type is a pandas Series object. Series = a single column in CSV table. Series is equivalent to python list.
+# series = data_frame["agency"]   #⬅️ How you create a Series object: provide title of column as a str in square brackets, pandas will access entire data in that column excpt title.
+# print(type(series))             #⬅️ Prints that this type is a pandas Series object. Series = a single column in CSV table. Series is equivalent to python list.
 
 # for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
 #     print(item)
@@ -16,14 +16,14 @@ print(type(series))             #⬅️ Prints that this type is a pandas Series
 
 x_coor_series_column = data_frame["x_coordinate_state_plane"]
 
-x_coor_list = x_coor_series_column.to_list()                #⬅️ .to_list() Converts that column into a python list.
+# x_coor_list = x_coor_series_column.to_list()                #⬅️ .to_list() Converts that column into a python list.
 # print("\n"*10)
 # print("Buffering...")
 
-average = x_coor_list.mean()                              #⬅️ .mean() method is configured to automatically skip NaN cells.
+average = x_coor_series_column.mean()                              #⬅️ .mean() method is configured to automatically skip NaN cells.
 print(f"This is average 2: {average}")
 
-# print(x_coor_list.max())                         #⬅️ .max() returns the maximum numerical value from a Series/list of integers/ numerical values.
+print(x_coor_series_column.max())                         #⬅️ .max() returns the maximum numerical value from a Series/list of integers/ numerical values.
 
 # for item in x_coor_list:
 #     if pd.isna(item):                            #⬅️ .isna() method checks for missing (empty) values & returns True for each missing value, False for each one that has data. 
