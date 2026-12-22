@@ -14,7 +14,9 @@ print(type(series))             #⬅️ Prints that this type is a pandas Series
 # data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dict, with title of each column as a key & rest of the column data as values.
 # print(data_dict)
 
-x_coor_list = data_frame["x_coordinate_state_plane"]                #⬅️ .to_list() Converts that column into a python list.
+x_coor_series_column = data_frame["x_coordinate_state_plane"]
+
+x_coor_list = x_coor_series_column.to_list()                #⬅️ .to_list() Converts that column into a python list.
 # print("\n"*10)
 # print("Buffering...")
 
