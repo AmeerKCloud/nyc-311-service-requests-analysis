@@ -36,4 +36,4 @@ x_coor_series_column = data_frame["x_coordinate_state_plane"]
 
 # print(data_frame[data_frame["agency"] == "NYPD"])      #⬅️ Prints any & all rows containing the agency name NYPD under the 'agency' column.
 
-print(data_frame[data_frame["x_coordinate_state_plane"] == x_coor_series_column.max()])
+print(data_frame[data_frame["x_coordinate_state_plane"] == x_coor_series_column.max()])     #⬅️ Translation: in this dataframe[in this dataframes column["column title"] == access the entire row containing this value within that column]
