@@ -11,7 +11,7 @@ print(type(series))             #⬅️ Prints that this type is a pandas Series
 for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
     print(item)
 
-# data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dictionary.
+# data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dictionary, with title of each column as a key & rest of the column data as values.
 # print(data_dict)
 
 # temp_list = data["x_coordinate_state_plane"].to_list()                #⬅️ .to_list() Converts that column into a python list.
