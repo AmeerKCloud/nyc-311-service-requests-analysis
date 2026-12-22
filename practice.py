@@ -1,9 +1,15 @@
 import pandas as pd
 
-data = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")
-print(type(data))                                               #⬅️ Prints that this type is a pandas DataFrame object. DataFrame = entire CSV table.
+# IMPORTANT: 2 important concepts in pandas: DataFrame & Series.
 
-print(type(data["agency"]))             #⬅️ Prints that this type is a pandas Series object. Series = a single column in CSV table.
+data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")
+print(type(data_frame))                                               #⬅️ Prints that this type is a pandas DataFrame object. DataFrame = entire CSV table.
+
+series = data_frame["agency"]
+print(type(series))             #⬅️ Prints that this type is a pandas Series object. Series = a single column in CSV table. Series is equivalent to python list.
+
+for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
+    print(item)
 
 # data_dict = data.to_dict()                #⬅️ Converts entire dataframe into a python dictionary.
 # print(data_dict)
