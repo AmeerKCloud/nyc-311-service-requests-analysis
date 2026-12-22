@@ -17,4 +17,4 @@ for item in series:             #⬅️ Like a python list, you can iterate thro
 # temp_list = data["x_coordinate_state_plane"].to_list()                #⬅️ .to_list() Converts that column into a python list.
 # print("\n"*10)
 # print("Buffering...")
-# print(data["x_coordinate_state_plane"].max())
+# print(data["x_coordinate_state_plane"].max())                         #⬅️ .max() returns the maximum numerical value from a Series/list of integers/ numerical values.
