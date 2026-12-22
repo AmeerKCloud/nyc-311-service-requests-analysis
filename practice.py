@@ -11,10 +11,10 @@ print(type(series))             #⬅️ Prints that this type is a pandas Series
 for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
     print(item)
 
-# data_dict = data.to_dict()                #⬅️ Converts entire dataframe into a python dictionary.
+# data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dictionary.
 # print(data_dict)
 
-# temp_list = data["x_coordinate_state_plane"].to_list()
+# temp_list = data["x_coordinate_state_plane"].to_list()                #⬅️ .to_list() Converts that column into a python list.
 # print("\n"*10)
 # print("Buffering...")
 # print(data["x_coordinate_state_plane"].max())
