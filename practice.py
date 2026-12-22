@@ -11,8 +11,8 @@ data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")      #⬅️ Ho
 # for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
 #     print(item)
 
-# data_frame["agency"]              #⬅️ This way of creating a Series treats a dataframe like a dictionary.
-# data_frame.agency                 #⬅️ This way of creating a Series treats a dataframe like an object.
+# data_frame["agency"]              #⬅️ This way of creating a Series treats a dataframe like a dictionary, ie square brackets containing name of the key who's values u want.
+# data_frame.agency                 #⬅️ This way of creating a Series treats a dataframe like an object, ie attribute name of the value u want.
 
 # data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dict, with title of each column as a key & rest of the column data as values.
 # print(data_dict)
