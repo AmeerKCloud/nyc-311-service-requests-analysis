@@ -2,10 +2,10 @@ import pandas as pd
 
 # IMPORTANT: 2 important concepts in pandas: DataFrame & Series.
 
-data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")
+data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")      #⬅️ How you create a DataFrame object.
 print(type(data_frame))                                               #⬅️ Prints that this type is a pandas DataFrame object. DataFrame = entire CSV table.
 
-series = data_frame["agency"]
+series = data_frame["agency"]   #⬅️ How you create a Series object: provide title of column as a str in square brackets, pandas will access entire data in that column excpt title.
 print(type(series))             #⬅️ Prints that this type is a pandas Series object. Series = a single column in CSV table. Series is equivalent to python list.
 
 for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
