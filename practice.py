@@ -17,7 +17,7 @@ data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")      #⬅️ Ho
 # data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dict, with title of each column as a key & rest of the column data as values.
 # print(data_dict)
 
-# x_coor_series_column = data_frame["x_coordinate_state_plane"]
+x_coor_series_column = data_frame["x_coordinate_state_plane"]
 
 # x_coor_list = x_coor_series_column.to_list()                #⬅️ .to_list() Converts that column into a python list.
 # print("\n"*10)
@@ -34,4 +34,6 @@ data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")      #⬅️ Ho
 
 # print(x_coor_list[x_coor_list.isna()])      #⬅️ pandas shortcut (no loop needed). Shows only the rows where the value is missing, along with their row numbers.
 
-print(data_frame[data_frame["agency"] == "NYPD"])      #⬅️ Prints any & all rows containing the agency name NYPD under the 'agency' column.
+# print(data_frame[data_frame["agency"] == "NYPD"])      #⬅️ Prints any & all rows containing the agency name NYPD under the 'agency' column.
+
+print(data_frame[data_frame["x_coordinate_state_plane"] == x_coor_series_column.max()])
