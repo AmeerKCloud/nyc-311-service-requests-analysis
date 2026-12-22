@@ -18,9 +18,9 @@ x_coor_list = data_frame["x_coordinate_state_plane"]                #⬅️ .to_
 print("\n"*10)
 print("Buffering...")
 average_x_coor = sum(x_coor_list) / len(x_coor_list)
-print(average_x_coor)
+print(f"This is average 1: {average_x_coor}")
 
 average = x_coor_list.mean()
-print(average)
+print(f"This is average 2: {average}")
 
 print(x_coor_list.max())                         #⬅️ .max() returns the maximum numerical value from a Series/list of integers/ numerical values.
