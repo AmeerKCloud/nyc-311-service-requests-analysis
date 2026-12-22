@@ -11,10 +11,11 @@ print(type(series))             #⬅️ Prints that this type is a pandas Series
 for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
     print(item)
 
-# data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dictionary, with title of each column as a key & rest of the column data as values.
+# data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dict, with title of each column as a key & rest of the column data as values.
 # print(data_dict)
 
-# temp_list = data["x_coordinate_state_plane"].to_list()                #⬅️ .to_list() Converts that column into a python list.
-# print("\n"*10)
-# print("Buffering...")
-# print(data["x_coordinate_state_plane"].max())                         #⬅️ .max() returns the maximum numerical value from a Series/list of integers/ numerical values.
+x_coor_list = data_frame["x_coordinate_state_plane"].to_list()                #⬅️ .to_list() Converts that column into a python list.
+print("\n"*10)
+print("Buffering...")
+average = sum(x_coor_list) / len(x_coor_list)
+print(x_coor_list.max())                         #⬅️ .max() returns the maximum numerical value from a Series/list of integers/ numerical values.
