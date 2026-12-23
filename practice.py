@@ -53,7 +53,12 @@ old_dict = data_frame.to_dict()
 new_dict = {}
 
 for key in old_dict:
-    data_frame.key.to_list()
+    # print(key)
+    # print(type(key))
+    new_list = data_frame[key].to_list()
+    new_dict[key] = new_list[:5]
+
+print(new_dict)
 
 
 
