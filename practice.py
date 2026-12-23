@@ -56,7 +56,6 @@ for key in old_data_dict:
     new_list = data_frame[key].to_list()        #⬅️ Bcuz the value of 'key' is a string by default, i cannot use the attribute technique to access dataframe columns/Series. Must use brackets like in dicts.
     new_data_dict[key] = new_list[:5]
 
-# print(new_data_dict)
+new_data_frame = pd.DataFrame(new_data_dict)
 
-new_data_frame = 
 
