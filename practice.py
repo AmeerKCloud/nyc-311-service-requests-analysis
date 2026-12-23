@@ -49,10 +49,11 @@ x_coor_series_column = data_frame.x_coordinate_state_plane
 
 # TODO: #5: Create a dictionary using the data from 311 CSV, then create a new CSV from that data:
 
-new_dict = data_frame.to_dict()
+old_dict = data_frame.to_dict()
+new_dict = {}
 
-for key in new_dict:
-    print(key)
+for key in old_dict:
+    data_frame.key.to_list()
 
 
 
