@@ -49,14 +49,14 @@ x_coor_series_column = data_frame.x_coordinate_state_plane
 
 # TODO: #5: Create a dictionary using the data from 311 CSV, then create a new CSV from that data:
 
-old_dict = data_frame.to_dict()
-new_dict = {}
+old_data_dict = data_frame.to_dict()
+new_data_dict = {}
 
-for key in old_dict:
+for key in old_data_dict:
     new_list = data_frame[key].to_list()        #⬅️ Bcuz the value of 'key' is a string by default, i cannot use the attribute technique to access dataframe columns/Series. Must use brackets like in dicts.
-    new_dict[key] = new_list[:5]
+    new_data_dict[key] = new_list[:5]
 
-print(new_dict)
+# print(new_data_dict)
 
-
+new_data_frame = 
 
