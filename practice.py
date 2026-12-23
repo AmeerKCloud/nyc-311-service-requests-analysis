@@ -34,6 +34,7 @@ x_coor_series_column = data_frame.x_coordinate_state_plane
 
 # print(x_coor_list[x_coor_list.isna()])      #⬅️ pandas shortcut (no loop needed). Shows only the rows where the value is missing, along with their row numbers.
 
+# TODO: #3: Acquire an entire row containing the value on the right of == sign:
 # print(data_frame[data_frame["agency"] == "NYPD"])     #⬅️ Translation: in this dataframe[in this dataframes column["column title"] == access the entire row containing this value within that column]
 
 # print(data_frame[data_frame["x_coordinate_state_plane"] == x_coor_series_column.max()])  #⬅️ Prints any & all rows containing the max numerical value under the 'x_coordinate_state_plane' column.   
