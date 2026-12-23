@@ -12,7 +12,7 @@ data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")      #⬅️ Ho
 #     print(item)
 
 # data_frame["agency"]              #⬅️ This way of creating a Series treats a dataframe like a dictionary, ie square brackets containing name of the key who's values u want.
-# data_frame.agency                 #⬅️ This way of creating a Series treats a dataframe like an object, ie attribute name of the value u want.
+# data_frame.agency                 #⬅️ This way of creating a Series treats a dataframe like an object, ie attribute name (ie, column title) of the value u want.
 
 # data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dict, with title of each column as a key & rest of the column data as values.
 # print(data_dict)
@@ -39,7 +39,7 @@ x_coor_series_column = data_frame["x_coordinate_state_plane"]
 # print(data_frame[data_frame["x_coordinate_state_plane"] == x_coor_series_column.max()])  #⬅️ Prints any & all rows containing the max numerical value under the 'x_coordinate_state_plane' column.   
 
 
-x_highest_axis_row = data_frame["x_coordinate_state_plane"] == x_coor_series_column.max()
+x_highest_axis_row = data_frame.x_coordinate_state_plane == x_coor_series_column.max()
 
 print(x_highest_axis_row.agency)
 
