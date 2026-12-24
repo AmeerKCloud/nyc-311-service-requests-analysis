@@ -60,4 +60,9 @@ x_coor_series_column = data_frame.x_coordinate_state_plane
 
 # new_data_frame.to_csv("new_311.csv")            #⬅️ This new CSV only contains 5 rows per column.
 
+
+#⬇️ Claude's version using only pandas (more simple & effecient than mine):
+data_frame.head(5).to_csv("new_311.csv")
+
+
 #  saved to github..
