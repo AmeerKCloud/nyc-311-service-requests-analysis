@@ -1,3 +1,5 @@
+# This file contains some important notes and conceptual practices.
+
 import pandas as pd
 
 # IMPORTANT: 2 important concepts in pandas: DataFrame & Series.
