@@ -3,24 +3,24 @@ import pandas as pd
 # IMPORTANT: 2 important concepts in pandas: DataFrame & Series.
 
 # TODO: #1: Convert CSV file into pandas DataFrame table.
-data_frame = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")      #⬅️ How you create a DataFrame object.
-# print(type(data_frame))                                               #⬅️ Prints that this type is a pandas DataFrame object. DataFrame = entire CSV table.
+df = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")        #⬅️ How you create a DataFrame object. 'df' is industry naming convention for DataFram object.
+# print(type(df))                                               #⬅️ Prints that this type is a pandas DataFrame object. DataFrame = entire CSV table.
 
 
 # TODO: #2: Convert onw column of DataFrame table into a pandas Series.
-# series = data_frame["agency"]   #⬅️ How you create a Series object: provide title of column as a str in square brackets, pandas will access entire data in that column excpt title.
+# series = df["agency"]   #⬅️ How you create a Series object: provide title of column as a str in square brackets, pandas will access entire data in that column excpt title.
 # print(type(series))             #⬅️ Prints that this type is a pandas Series object. Series = a single column in CSV table. Series is equivalent to python list.
 
 # for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
 #     print(item)
 
-# data_frame["agency"]              #⬅️ This way of creating a Series treats a dataframe like a dictionary, ie square brackets containing name of the key who's values u want.
-# data_frame.agency                 #⬅️ This way of creating a Series treats a dataframe like an object, ie attribute name (ie, column title) of the value u want.
+# df["agency"]              #⬅️ This way of creating a Series treats a dataframe like a dictionary, ie square brackets containing name of the key who's values u want.
+# df.agency                 #⬅️ This way of creating a Series treats a dataframe like an object, ie attribute name (ie, column title) of the value u want.
 
 # data_dict = data.to_dict()                #⬅️ .to_dict() Converts entire dataframe into a python dict, with title of each column as a key & rest of the column data as values.
 # print(data_dict)
 
-x_coor_series_column = data_frame.x_coordinate_state_plane
+x_coor_series_column = df.x_coordinate_state_plane
 
 # x_coor_list = x_coor_series_column.to_list()                #⬅️ .to_list() Converts that column into a python list.
 # print("\n"*10)
@@ -38,31 +38,74 @@ x_coor_series_column = data_frame.x_coordinate_state_plane
 # print(x_coor_list[x_coor_list.isna()])      #⬅️ pandas shortcut (no loop needed). Shows only the rows where the value is missing, along with their row numbers.
 
 # TODO: #3: Acquire an entire row containing the value on the right of == sign:
-# print(data_frame[data_frame["agency"] == "NYPD"])     #⬅️ Translation: in this dataframe[in this dataframes column["column title"] == access the entire row containing this value within that column]
+# print(df[df["agency"] == "NYPD"])     #⬅️ Translation: in this dataframe[in this dataframes column["column title"] == access the entire row containing this value within that column]
 
-# print(data_frame[data_frame["x_coordinate_state_plane"] == x_coor_series_column.max()])  #⬅️ Prints any & all rows containing the max numerical value under the 'x_coordinate_state_plane' column.   
+# print(df[df["x_coordinate_state_plane"] == x_coor_series_column.max()])  #⬅️ Prints any & all rows containing the max numerical value under the 'x_coordinate_state_plane' column.   
 
 # TODO: #4: Aquire and print the agency name in the row with the maximum x coordinate num of the column containing all x coordinates:
-# x_highest_axis_row = data_frame[data_frame.x_coordinate_state_plane == x_coor_series_column.max()]
+# x_highest_axis_row = df[df.x_coordinate_state_plane == x_coor_series_column.max()]
 # print(x_highest_axis_row.agency)
 
 
 # TODO: #5: Create a dictionary using the data from 311 CSV, then create a new DataFrame from that dict, then create a new CSV from that data:
 
-# old_data_dict = data_frame.to_dict()
-# new_data_dict = {}
+old_data_dict = df.to_dict()          #⬅️ Converts the ENTIRE table into a dict. Only used to get the column names (wasteful on a 67 MB file).
+new_data_dict = {}                            #⬅️ Empty dict to collect the trimmed columns.
 
-# for key in old_data_dict:
-#     new_list = data_frame[key].to_list()    #⬅️ Bcuz the value of 'key' is a string by default, i cannot use the attribute technique to access dataframe columns/Series. Must use brackets like in dicts.
-#     new_data_dict[key] = new_list[:5]       #⬅️ Only include upto 5 rows from each column.
+for key in old_data_dict:                     #⬅️ Loops through every column name, one column at a time.
+    new_list = df[key].to_list()      #⬅️ Converts that one column (a Series) into a Python list.
+    new_data_dict[key] = new_list[:5]         #⬅️ Keeps only the first 5 items of that column.
 
-# new_data_frame = pd.DataFrame(new_data_dict)
+new_data_frame = pd.DataFrame(new_data_dict)  #⬅️ Rebuilds a DataFrame from the trimmed lists.
 
-# new_data_frame.to_csv("new_311.csv")            #⬅️ This new CSV only contains 5 rows per column.
+new_data_frame.to_csv("new_311.csv")          #⬅️ Saves the DataFrame to a CSV file.
 
 
 #⬇️ Claude's version using only pandas (more simple & effecient than mine):
-data_frame.head(5).to_csv("new_311.csv")
+df.head(5).to_csv("new_311.csv")
+
+
+# ______  NOTE: Explanation (1 line, no loop) ______
+
+#⬅️ STEP 1: df.head(5) returns a new DataFrame with the first 5 rows of EVERY column at once.
+#⬅️         This one call replaces everything from to_dict() down to pd.DataFrame().
+#⬅️ STEP 2: .to_csv("new_311.csv") saves it. Same as the original last line.
+#⬅️         It can be chained directly because head(5) returns a DataFrame, which has a .to_csv() method.
+
+
+# ===== WHAT EACH ORIGINAL LINE BECOMES =====
+
+# to_dict()                  -> not needed, head() already knows the columns.
+# new_data_dict = {}         -> not needed.
+# for key in old_data_dict   -> not needed, head() works on all columns at once.
+# df[key].to_list()  -> not needed, no list conversion required.
+# new_list[:5]               -> this is what head(5) does.
+# pd.DataFrame(new_data_dict)-> not needed, head() already returns a DataFrame.
+# .to_csv(...)               -> unchanged.
+
+
+# ===== KEY DIFFERENCES =====
+
+# Lines of code:   8 (original) vs 1 (pandas).
+# Loop:            yes, one pass per column (original) vs none (pandas).
+# Whole-table copy into a dict: yes (original) vs no (pandas).
+# Output file:     practically identical. Both write the row numbers (0-4) as an extra first column.
+#                  To leave that column out, use index=False.
+
+
+# ===== OPTIONAL VARIATIONS =====
+
+# df.head(5).to_csv("new_311.csv", index=False)   #⬅️ Saves without the row-number column.
+# df.tail(5)                                      #⬅️ Last 5 rows instead of the first 5.
+# df.iloc[:5]                                     #⬅️ Also the first 5 rows, using list-style slicing.
+# df.sample(5)                                    #⬅️ 5 random rows (often more representative).
+
+
+# ===== TAKEAWAY =====
+
+# In pandas, one method on the whole table usually replaces a for loop over columns.
+# If you are looping over columns/rows and converting to lists or dicts, look for a built-in method first.
+
 
 
 #  saved to github..
