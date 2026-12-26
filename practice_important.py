@@ -59,7 +59,7 @@ x_highest_axis_row = df[df.x_coordinate_state_plane == x_coor_series_column.max(
 #     new_list = df[key].to_list()      #⬅️ Converts that one column (a Series) into a Python list.
 #     new_data_dict[key] = new_list[:5]         #⬅️ Keeps only the first 5 items of that column.
 
-new_data_frame = pd.DataFrame(new_data_dict)  #⬅️ Rebuilds a DataFrame from the trimmed lists.
+# new_data_frame = pd.DataFrame(new_data_dict)  #⬅️ Rebuilds a DataFrame from the trimmed lists.
 
 # new_data_frame.to_csv("new_311.csv")          #⬅️ Saves the DataFrame to a CSV file.
 
@@ -120,13 +120,14 @@ new_data_frame = pd.DataFrame(new_data_dict)  #⬅️ Rebuilds a DataFrame from 
 # - Which agency recieved the most complaints
 # - Convert this new data into a new .csv file.
 
-all_agencies = df.agency
-
-num_of_agencies = 0
-agency_occurance = 1
+all_agencies = df.agency        #⬅️ Series containing abbreviations of all agencies.
+all_agencies_list = []
+# agency_occurance = 1
 
 for agency in all_agencies:
+    if agency not in all_agencies_list:
+        all_agencies_list.append(agency)
 
-
+num_of_agencies = len(all_agencies_list)
 
 #  saved to github..
