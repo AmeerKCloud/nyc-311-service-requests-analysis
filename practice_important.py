@@ -115,12 +115,12 @@ x_highest_axis_row = df[df.x_coordinate_state_plane == x_coor_series_column.max(
 
 
 # TODO: #6: Collect the data of which agency recieved the most complains:
-# - Start by determining how many agencies there are
+# - Start by determining how many agencies there are ✅
 # - The name of each agency
 # - Which agency recieved the most complaints
 # - Convert this new data into a new .csv file.
 
-all_agencies = df.agency        #⬅️ Series containing abbreviations of all agencies.
+all_agencies = df.agency_name        #⬅️ Series containing abbreviations of all agencies.
 all_agencies_list = []
 # agency_occurance = 1
 
@@ -129,5 +129,7 @@ for agency in all_agencies:
         all_agencies_list.append(agency)
 
 num_of_agencies = len(all_agencies_list)
+
+
 
 #  saved to github..
