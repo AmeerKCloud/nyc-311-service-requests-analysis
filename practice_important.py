@@ -116,7 +116,13 @@ new_data_frame = pd.DataFrame(new_data_dict)  #⬅️ Rebuilds a DataFrame from 
 
 # TODO: #6: Collect the data of how many times each different agency is listed as being called to address any complaint:
 
+all_agencies = df.agency
 
+num_of_agencies = 0
+
+agency_occurance = 1
+for agency in all_agencies:
+    
 
 
 #  saved to github..
