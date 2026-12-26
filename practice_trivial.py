@@ -10,6 +10,8 @@ complaint_list = df.complaint_type
 print(complaint_list)
 
 # TODO: #3: Acquire an entire row containing the value on the right of == sign:
+row_house_of_worship_noise_complaint = df[df.complaint_type == "Noise - House of Worship"]
+print(row_house_of_worship_noise_complaint)
 
 # TODO: #4: Aquire and print the agency name in the row with the maximum x coordinate num of the column containing all x coordinates:
 
