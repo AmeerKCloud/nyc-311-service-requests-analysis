@@ -9,7 +9,7 @@ df = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")        #⬅️ How you 
 # print(type(df))                                               #⬅️ Prints that this type is a pandas DataFrame object. DataFrame = entire CSV table.
 
 
-# TODO: #2: Convert onw column of DataFrame table into a pandas Series.
+# TODO: #2: Convert one column of DataFrame table into a pandas Series.
 # series = df["agency"]   #⬅️ How you create a Series object: provide title of column as a str in square brackets, pandas will access entire data in that column excpt title.
 # print(type(series))             #⬅️ Prints that this type is a pandas Series object. Series = a single column in CSV table. Series is equivalent to python list.
 
