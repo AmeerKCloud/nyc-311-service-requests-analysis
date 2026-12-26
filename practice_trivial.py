@@ -7,13 +7,15 @@ df = pd.read_csv("new_311.csv")
 
 # TODO: #2: Convert one column of DataFrame table into a pandas Series.
 complaint_list = df.complaint_type
-print(complaint_list)
+# print(complaint_list)
 
 # TODO: #3: Acquire an entire row containing the value on the right of == sign:
 row_house_of_worship_noise_complaint = df[df.complaint_type == "Noise - House of Worship"]
-print(row_house_of_worship_noise_complaint)
+# print(row_house_of_worship_noise_complaint)
 
-# TODO: #4: Aquire and print the agency name in the row with the maximum x coordinate num of the column containing all x coordinates:
+# TODO: #4: Aquire and print the agency name in the row with the complaint "Noise - House of Worship":
+agency_name = row_house_of_worship_noise_complaint.agency
+print(agency_name)
 
 # TODO: #5: Create a dictionary using the data from 311 CSV, then create a new DataFrame from that dict, then create a new CSV from that data:
 
