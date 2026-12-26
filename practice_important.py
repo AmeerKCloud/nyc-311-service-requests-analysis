@@ -67,7 +67,7 @@ new_data_frame.to_csv("new_311.csv")          #⬅️ Saves the DataFrame to a C
 df.head(5).to_csv("new_311.csv")
 
 
-# ______  NOTE: Explanation (1 line, no loop) ______
+# ______  NOTE: Explanation of TODO: #5, Claude's solution (1 line, no loop) ______
 
 #⬅️ STEP 1: df.head(5) returns a new DataFrame with the first 5 rows of EVERY column at once.
 #⬅️         This one call replaces everything from to_dict() down to pd.DataFrame().
@@ -107,6 +107,14 @@ df.head(5).to_csv("new_311.csv")
 
 # In pandas, one method on the whole table usually replaces a for loop over columns.
 # If you are looping over columns/rows and converting to lists or dicts, look for a built-in method first.
+
+
+
+
+
+
+# TODO: #6: Collect the data of how many times each different agency is listed as being called to address any complaint:
+
 
 
 
