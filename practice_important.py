@@ -39,32 +39,33 @@ x_coor_series_column = df.x_coordinate_state_plane
 
 # print(x_coor_list[x_coor_list.isna()])      #⬅️ pandas shortcut (no loop needed). Shows only the rows where the value is missing, along with their row numbers.
 
-# TODO: #3: Acquire an entire row containing the value on the right of == sign:
-# print(df[df["agency"] == "NYPD"])     #⬅️ Translation: in this dataframe[in this dataframes column["column title"] == access the entire row containing this value within that column]
+# TODO: #3: Acquire & print an entire row containing the value on the right of == sign:
+all_rows_with_nypd = df[df["agency"] == "NYPD"]     #⬅️ Returns every row in DataFrame containing 'NYPD' in the agency column.
+# print(all_rows_with_nypd)     #⬅️ Translation: in this dataframe[in this dataframes column["column title"] == access the entire row containing this value within that column]
 
 # print(df[df["x_coordinate_state_plane"] == x_coor_series_column.max()])  #⬅️ Prints any & all rows containing the max numerical value under the 'x_coordinate_state_plane' column.   
 
 # TODO: #4: Aquire and print the agency name in the row with the maximum x coordinate num of the column containing all x coordinates:
-# x_highest_axis_row = df[df.x_coordinate_state_plane == x_coor_series_column.max()]
+x_highest_axis_row = df[df.x_coordinate_state_plane == x_coor_series_column.max()]
 # print(x_highest_axis_row.agency)
 
 
 # TODO: #5: Create a dictionary using the data from 311 CSV, then create a new DataFrame from that dict, then create a new CSV from that data:
 
-old_data_dict = df.to_dict()          #⬅️ Converts the ENTIRE table into a dict. Only used to get the column names (wasteful on a 67 MB file).
-new_data_dict = {}                            #⬅️ Empty dict to collect the trimmed columns.
+# old_data_dict = df.to_dict()          #⬅️ Converts the ENTIRE table into a dict. Only used to get the column names (wasteful on a 67 MB file).
+# new_data_dict = {}                            #⬅️ Empty dict to collect the trimmed columns.
 
-for key in old_data_dict:                     #⬅️ Loops through every column name, one column at a time.
-    new_list = df[key].to_list()      #⬅️ Converts that one column (a Series) into a Python list.
-    new_data_dict[key] = new_list[:5]         #⬅️ Keeps only the first 5 items of that column.
+# for key in old_data_dict:                     #⬅️ Loops through every column name, one column at a time.
+#     new_list = df[key].to_list()      #⬅️ Converts that one column (a Series) into a Python list.
+#     new_data_dict[key] = new_list[:5]         #⬅️ Keeps only the first 5 items of that column.
 
 new_data_frame = pd.DataFrame(new_data_dict)  #⬅️ Rebuilds a DataFrame from the trimmed lists.
 
-new_data_frame.to_csv("new_311.csv")          #⬅️ Saves the DataFrame to a CSV file.
+# new_data_frame.to_csv("new_311.csv")          #⬅️ Saves the DataFrame to a CSV file.
 
 
 #⬇️ Claude's version using only pandas (more simple & effecient than mine):
-df.head(5).to_csv("new_311.csv")
+# df.head(5).to_csv("new_311.csv")
 
 
 # ______  NOTE: Explanation of TODO: #5, Claude's solution (1 line, no loop) ______
