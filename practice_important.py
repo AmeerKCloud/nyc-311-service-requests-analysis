@@ -124,6 +124,7 @@ all_agencies_abbrev = df.agency        #⬅️ Series containing abbreviations o
 all_agencies_full_name = df.agency_name
 all_agencies_abbrev_list = []
 all_agencies_name = []
+count = []
 
 for agency in all_agencies_abbrev:
     if agency not in all_agencies_abbrev_list:
@@ -133,8 +134,18 @@ for agency in all_agencies_full_name:
     if agency not in all_agencies_name:
         all_agencies_name.append(agency)
 
+for agency_abbrev in all_agencies_abbrev_list:
+    count.append(len(df[df.agency == agency_abbrev]))
 
-# num_of_agencies = len(all_agencies_abbrev_list)
+print(count)
+
+data_dict = {
+    "agency" : all_agencies_abbrev_list,
+    "agency_name" : all_agencies_full_name,
+    "count" : count,
+}
+
+num_of_agencies = len(all_agencies_abbrev_list)
 
 
 
