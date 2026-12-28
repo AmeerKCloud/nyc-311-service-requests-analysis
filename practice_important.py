@@ -13,6 +13,7 @@ df = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")        #⬅️ How you 
 
 # TODO: #2: Convert one column of DataFrame table into a pandas Series.
 # series = df["agency"]   #⬅️ How you create a Series object: provide title of column as a str in square brackets, pandas will access entire data in that column excpt title.
+# series = df.agency      #⬅️ 2nd way to create Series object: its optional & you can chooese either method.
 # print(type(series))             #⬅️ Prints that this type is a pandas Series object. Series = a single column in CSV table. Series is equivalent to python list.
 
 # for item in series:             #⬅️ Like a python list, you can iterate through each data cell in that column.
