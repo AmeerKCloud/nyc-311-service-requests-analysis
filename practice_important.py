@@ -141,7 +141,7 @@ for agency in all_agencies_full_name_series:
         all_agencies_name_list.append(agency)
 
 for agency_abbrev in all_agencies_abbrev_list:
-    count.append(len(df[df.agency == agency_abbrev]))
+    count.append(len(df[df.agency == agency_abbrev]))       #⬅️ Collects all rows in DataFrame's 'agency' column containing that agency's abbreviation.
 
 data_dict = {
     "agency" : all_agencies_abbrev_list,
