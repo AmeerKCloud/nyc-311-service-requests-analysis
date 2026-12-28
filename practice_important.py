@@ -118,7 +118,8 @@ x_highest_axis_row = df[df.x_coordinate_state_plane == x_coor_series_column.max(
 
 # TODO: #6: MINI PROJECT: Collect the data of which agency recieved the most complaints & create a new CSV showing this:
 # - Determining how many agencies there are. ✅
-# - Obtain the abbreviation column of all agencies & only collect the 1st occurance of each abbreviation. ✅
+# - Obtain the abbreviation column of all agencies & only collect within a list the 1st occurance of each abbreviation. ✅
+# - Obtain the agency name column of all agencies & only collect within a list the 1st occurance of each agency name. ✅
 # - Which agency recieved the most complaints
 # - Convert this new data into a new .csv file.
 
