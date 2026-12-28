@@ -123,7 +123,7 @@ x_highest_axis_row = df[df.x_coordinate_state_plane == x_coor_series_column.max(
 all_agencies_abbrev_series = df.agency        #⬅️ Series containing abbreviations of all agencies.
 all_agencies_full_name_series = df.agency_name        #⬅️ Series containing full names of all agencies.
 all_agencies_abbrev_list = []
-all_agencies_name = []
+all_agencies_name_list = []
 count = []
 
 for agency in all_agencies_abbrev_series:
@@ -133,9 +133,9 @@ for agency in all_agencies_abbrev_series:
 
 #⬇️‼️ This 2nd for-loop appears to be adding all occurances of the agency names to the list.
 for agency in all_agencies_full_name_series:
-    if agency not in all_agencies_name:
-        all_agencies_name.append(agency)
-# print(all_agencies_name)
+    if agency not in all_agencies_name_list:
+        all_agencies_name_list.append(agency)
+# print(all_agencies_name_list)
 
 for agency_abbrev in all_agencies_abbrev_list:
     count.append(len(df[df.agency == agency_abbrev]))
@@ -143,7 +143,7 @@ for agency_abbrev in all_agencies_abbrev_list:
 
 data_dict = {
     "agency" : all_agencies_abbrev_list,
-    "agency_name" : all_agencies_name,
+    "agency_name" : all_agencies_name_list,
     "count" : count,
 }
 
