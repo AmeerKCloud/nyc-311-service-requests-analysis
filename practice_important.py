@@ -3,6 +3,8 @@
 import pandas as pd
 
 # IMPORTANT: 2 important concepts in pandas: DataFrame & Series.
+# - Series = a single column within the table.
+# - DataFrame = the entire table of data.
 
 # TODO: #1: Convert CSV file into pandas DataFrame table.
 df = pd.read_csv("2024_brooklyn_nyc_311_complaints.csv")        #⬅️ How you create a DataFrame object. 'df' is industry naming convention for DataFram object.
