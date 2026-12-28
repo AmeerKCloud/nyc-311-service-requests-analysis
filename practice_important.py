@@ -120,7 +120,7 @@ x_highest_axis_row = df[df.x_coordinate_state_plane == x_coor_series_column.max(
 # - Determining how many agencies there are. ✅
 # - Obtain the abbreviation column of all agencies & only collect within a list the 1st occurance of each abbreviation. ✅
 # - Obtain the agency name column of all agencies & only collect within a list the 1st occurance of each agency name. ✅
-# - Which agency recieved the most complaints
+# - Collect into a list the # of rows containing the abbreviation of each particular agency. This indicates the # of complaints per agency. ✅
 # - Convert this new data into a new .csv file.
 
 all_agencies_abbrev_series = df.agency                #⬅️ Series containing abbreviations of all agencies.
