@@ -132,17 +132,13 @@ count = []
 for agency in all_agencies_abbrev_series:
     if agency not in all_agencies_abbrev_list:
         all_agencies_abbrev_list.append(agency)
-# print(all_agencies_abbrev_list)
 
-#⬇️‼️ This 2nd for-loop appears to be adding all occurances of the agency names to the list.
 for agency in all_agencies_full_name_series:
     if agency not in all_agencies_name_list:
         all_agencies_name_list.append(agency)
-# print(all_agencies_name_list)
 
 for agency_abbrev in all_agencies_abbrev_list:
     count.append(len(df[df.agency == agency_abbrev]))
-# print(count)
 
 data_dict = {
     "agency" : all_agencies_abbrev_list,
